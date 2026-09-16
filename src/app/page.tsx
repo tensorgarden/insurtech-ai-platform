@@ -342,6 +342,14 @@ function ClaimCard({ claim }: { claim: Claim }) {
     proactive: "green",
     on_request: "amber",
   };
+  const communicationFollowUpTone: Record<
+    Claim["communicationCheckpoint"]["followUpRisk"],
+    "green" | "amber" | "red"
+  > = {
+    on_track: "green",
+    due_soon: "amber",
+    at_risk: "red",
+  };
   const contactContinuityTone: Record<
     Claim["contactContinuityCheckpoint"]["status"],
     "green" | "amber"
@@ -776,6 +784,9 @@ function ClaimCard({ claim }: { claim: Claim }) {
             <span>Channel: {claim.communicationCheckpoint.channel.split("_").join(" ")}</span>
             <Badge tone={communicationUpdateTone[claim.communicationCheckpoint.updateMode]}>
               {claim.communicationCheckpoint.updateMode.split("_").join(" ")} update
+            </Badge>
+            <Badge tone={communicationFollowUpTone[claim.communicationCheckpoint.followUpRisk]}>
+              Follow-up: {claim.communicationCheckpoint.followUpRisk.split("_").join(" ")}
             </Badge>
             <span>Preferred: {claim.communicationCheckpoint.preferredChannel?.split("_").join(" ") || "not applicable"}</span>
             <Badge tone={communicationPreferenceTone[claim.communicationCheckpoint.preferenceMatch]}>

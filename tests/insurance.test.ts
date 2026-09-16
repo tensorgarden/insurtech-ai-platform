@@ -994,3 +994,46 @@ describe("InsurTech AI Platform -- evidence consistency gate", () => {
     }
   });
 });
+
+
+describe("InsurTech AI Platform -- follow-up risk visibility", () => {
+  it("classifies communication checkpoints with an explicit follow-up risk", () => {
+    const validRisks = new Set(["on_track", "due_soon", "at_risk"]);
+
+    for (const claim of demoClaims) {
+      expect(validRisks.has(claim.communicationCheckpoint.followUpRisk)).toBe(true);
+    }
+
+    expect(demoClaims.some((claim) => claim.communicationCheckpoint.followUpRisk === "due_soon")).toBe(
+      true,
+    );
+    expect(demoClaims.some((claim) => claim.communicationCheckpoint.followUpRisk === "at_risk")).toBe(
+      true,
+    );
+  });
+
+  it("keeps waiting responses and repeated customer contact visibly at risk", () => {
+    for (const claim of demoClaims) {
+      const checkpoint = claim.communicationCheckpoint;
+
+      if (checkpoint.status === "waiting_on_response" || checkpoint.recontactCount >= 2) {
+        expect(checkpoint.followUpRisk).toBe("at_risk");
+      }
+
+      if (checkpoint.recontactCount > 0) {
+        expect(checkpoint.followUpRisk).not.toBe("on_track");
+      }
+    }
+  });
+
+  it("does not label sent, zero-recontact checkpoints as a communication risk", () => {
+    const completedUpdates = demoClaims.filter(
+      (claim) => claim.communicationCheckpoint.status === "sent" && claim.communicationCheckpoint.recontactCount === 0,
+    );
+
+    expect(completedUpdates.length).toBeGreaterThan(0);
+    for (const claim of completedUpdates) {
+      expect(claim.communicationCheckpoint.followUpRisk).toBe("on_track");
+    }
+  });
+});

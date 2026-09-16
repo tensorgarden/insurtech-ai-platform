@@ -123,12 +123,15 @@ export type ClaimCommunicationPreferenceMatch = "preferred" | "alternate" | "not
 
 export type ClaimCommunicationUpdateMode = "proactive" | "on_request";
 
+export type ClaimCommunicationFollowUpRisk = "on_track" | "due_soon" | "at_risk";
+
 export interface ClaimCommunicationCheckpoint {
   audience: ClaimCommunicationAudience;
   channel: ClaimCommunicationChannel;
   preferredChannel?: CustomerCommunicationChannel;
   preferenceMatch: ClaimCommunicationPreferenceMatch;
   updateMode: ClaimCommunicationUpdateMode;
+  followUpRisk: ClaimCommunicationFollowUpRisk;
   channelHandoffCount: number;
   status: ClaimCommunicationStatus;
   recontactCount: number;

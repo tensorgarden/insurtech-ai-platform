@@ -347,6 +347,7 @@ export const demoClaims: Claim[] = [
     },
     communicationCheckpoint: {
       updateMode: "proactive",
+      followUpRisk: "due_soon",
       channelHandoffCount: 0,
       audience: "customer",
       channel: "sms",
@@ -437,6 +438,7 @@ export const demoClaims: Claim[] = [
     },
     communicationCheckpoint: {
       updateMode: "proactive",
+      followUpRisk: "at_risk",
       channelHandoffCount: 0,
       audience: "third_party",
       channel: "vendor_portal",
@@ -585,6 +587,7 @@ export const demoClaims: Claim[] = [
     },
     communicationCheckpoint: {
       updateMode: "proactive",
+      followUpRisk: "on_track",
       channelHandoffCount: 0,
       audience: "customer",
       channel: "customer_portal",
@@ -665,6 +668,7 @@ export const demoClaims: Claim[] = [
     },
     communicationCheckpoint: {
       updateMode: "on_request",
+      followUpRisk: "on_track",
       channelHandoffCount: 1,
       audience: "customer",
       channel: "phone",
@@ -753,6 +757,7 @@ export const demoClaims: Claim[] = [
     },
     communicationCheckpoint: {
       updateMode: "proactive",
+      followUpRisk: "on_track",
       channelHandoffCount: 0,
       audience: "customer",
       channel: "customer_portal",
@@ -834,6 +839,7 @@ export const demoClaims: Claim[] = [
     },
     communicationCheckpoint: {
       updateMode: "proactive",
+      followUpRisk: "at_risk",
       channelHandoffCount: 0,
       audience: "customer",
       channel: "customer_portal",
@@ -942,6 +948,7 @@ export const demoClaims: Claim[] = [
     },
     communicationCheckpoint: {
       updateMode: "proactive",
+      followUpRisk: "at_risk",
       channelHandoffCount: 0,
       audience: "third_party",
       channel: "vendor_portal",
